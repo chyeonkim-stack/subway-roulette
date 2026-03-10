@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>초성 룰렛 지하철</title>
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<h1>🎡 초성 룰렛 지하철 찾기</h1>
+
+<button onclick="spin()">룰렛 돌리기</button>
+
+<h2 id="chosung"></h2>
+
+<div id="result"></div>
+
+<script>
+
+function spin(){
+
+fetch("/spin")
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("chosung").innerHTML =
+data.c1 + " + " + data.c2
+
+let html=""
+
+if(data.stations.length==0){
+html="<p>해당 역이 없습니다</p>"
+}
+
+data.stations.forEach(s=>{
+
+html+=`
+<div class="card">
+<h3>${s}</h3>
+<button onclick="openMap('${s}')">지도보기</button>
+</div>
+`
+
+})
+
+document.getElementById("result").innerHTML=html
+
+})
+
+}
+
+function openMap(name){
+
+window.open(
+"https://map.kakao.com/link/search/"+name
+)
+
+}
+
+</script>
+
+</body>
+
+</html>
